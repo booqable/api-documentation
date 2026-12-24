@@ -44,6 +44,14 @@
   file: lib/multilang.rb
   from: match + " tab-" + full_lang_name
   to: match
+- name: 'build: middleman compiles the stylesheets'
+  file: config.rb
+  from: config.supported_output_extensions = ['.js']
+  to: ''
+- name: 'build: minify ES6 javascript'
+  file: config.rb
+  from: "::Uglifier.new(harmony: true)"
+  to: "::Uglifier.new"
 - name: 'check: anchors need a target'
   file: test/support/site_checks.rb
   from: ids.include?(href.delete_prefix('#'))

@@ -11,7 +11,7 @@ This repository contains the source for the Booqable API documentation https://d
 You're going to need:
 
 * **Linux or OS X** — Windows may work, but is unsupported.
-* Ruby, version 2.3.1 or newer
+* Ruby and Node.js at the versions in `mise.toml` — run `mise install`
 * Bundler — If Ruby is already installed, but the bundle command doesn't work, just run gem install bundler in a terminal.
 
 ### Getting Set Up
@@ -21,7 +21,7 @@ You're going to need:
 
 ```shell
 # either run this to run locally
-asdf install
+mise install
 bundle install
 bundle exec middleman server
 

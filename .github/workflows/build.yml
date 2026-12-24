@@ -2,38 +2,22 @@ name: Build
 
 on:
   push:
-    branches: [ '*' ]
+    branches: [ master ]
   pull_request:
-    branches: [ '*' ]
 
 jobs:
   test:
     runs-on: ubuntu-latest
 
-    strategy:
-      matrix:
-        ruby-version: [3.2]
-
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v4
+    - name: Get Ruby version from mise.toml
+      run: echo "RUBY_VERSION=$(awk -F'"' '/^ruby *=/ {print $2}' mise.toml)" >> "$GITHUB_ENV"
     - name: Set up Ruby
       uses: ruby/setup-ruby@v1
       with:
-        ruby-version: ${{ matrix.ruby-version }}
-
-    - uses: actions/cache@v3
-      with:
-        path: vendor/bundle
-        key: gems-${{ runner.os }}-${{ matrix.ruby-version }}-${{ hashFiles('**/Gemfile.lock') }}
-        restore-keys: |
-          gems-${{ runner.os }}-${{ matrix.ruby-version }}-
-          gems-${{ runner.os }}-
-
-    - run: bundle config set deployment 'true'
-    - name: bundle install
-      run: |
-        bundle config path vendor/bundle
-        bundle install --jobs 4 --retry 3
+        ruby-version: ${{ env.RUBY_VERSION }}
+        bundler-cache: true
 
     - name: Build the site
       run: bundle exec middleman build

@@ -3,7 +3,14 @@ updates:
 - package-ecosystem: bundler
   directory: "/"
   schedule:
-    interval: daily
-  open-pull-requests-limit: 10
-  target-branch: dev
-  versioning-strategy: increase-if-necessary
+    interval: weekly
+  groups:
+    gems:
+      patterns: ["*"]
+- package-ecosystem: github-actions
+  directory: "/"
+  schedule:
+    interval: monthly
+  groups:
+    actions:
+      patterns: ["*"]

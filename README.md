@@ -25,6 +25,12 @@ asdf install
 bundle install
 bundle exec middleman server
 
+# run the tests (builds the site and checks it)
+bundle exec rake test
+
+# check the tests catch each deliberate bug in test/mutations.yml
+bundle exec rake mutations
+
 # OR run this to run with vagrant
 vagrant up
 ```

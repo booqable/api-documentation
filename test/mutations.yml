@@ -1,0 +1,93 @@
+# Deliberate bugs for `rake mutations`. Each must make `rake test` fail.
+# When you change one of these lines, update its entry here.
+- name: 'header ids: number repeated headers'
+  file: lib/unique_head.rb
+  from: if @head_count[friendly_text] > 1
+  to: if false
+- name: 'header ids: hash headers that parameterize to nothing'
+  file: lib/unique_head.rb
+  from: if friendly_text.strip.length == 0
+  to: if false
+- name: 'header ids: strip html tags'
+  file: lib/unique_head.rb
+  from: friendly_text = text.gsub(/<[^>]*>/,"").parameterize
+  to: friendly_text = text.parameterize
+- name: 'toc: nest h3 under h2'
+  file: lib/toc_data.rb
+  from: "[3,2].each"
+  to: "[2].each"
+- name: 'toc: leave out h4'
+  file: lib/toc_data.rb
+  from: html_doc.css('h1, h2, h3')
+  to: html_doc.css('h1, h2, h3, h4')
+- name: 'toc: strip tags from titles'
+  file: lib/toc_data.rb
+  from: 'title: header.children.to_s.gsub(/<[^>]*>/, ''''),'
+  to: 'title: header.children.to_s,'
+- name: 'page ids: renumber repeats'
+  file: lib/unique_header_ids.rb
+  from: if seen.add?(id)
+  to: if true
+- name: 'page ids: skip numbers already taken'
+  file: lib/unique_header_ids.rb
+  from: number += 1 while taken.include?("#{base}-#{number}")
+  to: number += 0
+- name: 'page ids: drop the old number suffix'
+  file: lib/unique_header_ids.rb
+  from: base = id.sub(/-\d+\z/, '')
+  to: base = id
+- name: 'layout: renumber ids across includes'
+  file: source/layouts/layout.erb
+  from: "  page_content = unique_header_ids(page_content)\n"
+  to: ''
+- name: 'code blocks: language tab classes'
+  file: lib/multilang.rb
+  from: match + " tab-" + full_lang_name
+  to: match
+- name: 'check: anchors need a target'
+  file: test/support/site_checks.rb
+  from: ids.include?(href.delete_prefix('#'))
+  to: 'true'
+- name: 'check: ids used twice'
+  file: test/support/site_checks.rb
+  from: count > 1
+  to: count > 2
+- name: 'check: assets must exist'
+  file: test/support/site_checks.rb
+  from: ".reject { |path| File.exist?(File.join(root, path)) }"
+  to: ".reject { |path| true }"
+- name: 'check: external urls are not assets'
+  file: test/support/site_checks.rb
+  from: ref.match?(%r{\A(?:[a-z][a-z0-9+.-]*:|//|#)}i)
+  to: 'false'
+- name: 'mutations: refuse text that is not there exactly once'
+  file: test/support/mutation.rb
+  from: unless count == 1
+  to: unless count >= 1
+- name: 'mutations: restore the file'
+  file: test/support/mutation.rb
+  from: File.write(file, original) if original && count == 1
+  to: nil
+- name: 'deploy: relative asset links for the /api-documentation/ path'
+  file: config.rb
+  from: 'activate :relative_assets
+
+    '
+  to: ''
+- name: 'deploy: hashed asset file names'
+  file: config.rb
+  from: "  activate :asset_hash, :exts => app.config[:asset_extensions] - %w[.woff
+    .woff2]\n"
+  to: ''
+- name: 'layout: title from the front matter'
+  file: source/layouts/layout.erb
+  from: current_page.data.title || "API Documentation"
+  to: '"API Documentation"'
+- name: 'check: assets linked from the domain root'
+  file: test/support/site_checks.rb
+  from: ref.start_with?('/')
+  to: 'false'
+- name: 'check: stylesheets and scripts need a hash'
+  file: test/support/site_checks.rb
+  from: ref.match?(/-\h{8}\.(css|js)\z/)
+  to: 'true'

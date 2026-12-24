@@ -78,9 +78,9 @@ When retrieving an order it will include more attributes:
 | Field                     | Type     | Description                   |
 |---------------------------|----------|-------------------------------|
 | `plannings`               | Array    | Associated planning. See [Planning](#planning) |
-| `lines`                   | Array    | Associated order lines. See [OrderLine](#orderline) |
-| `tax_values`              | Array    | Associated tax values. See [TaxValue](#taxvalues) |
-| `notes`                   | Array    | Associated notes. See [Note](#notes) |
+| `lines`                   | Array    | Associated order lines. See [OrderLine](#order-lines) |
+| `tax_values`              | Array    | Associated tax values. |
+| `notes`                   | Array    | Associated notes. |
 
 ## List all orders
 

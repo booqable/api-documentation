@@ -27,7 +27,12 @@ ready do
   require './lib/multilang.rb'
 end
 
-activate :sprockets
+# Sprockets only bundles the JavaScript (//= require). Middleman compiles the
+# stylesheets itself: Sprockets 4 returns .css.scss sources uncompiled when
+# middleman-sprockets looks them up by file name.
+activate :sprockets do |config|
+  config.supported_output_extensions = ['.js']
+end
 
 activate :autoprefixer do |config|
   config.browsers = ['last 2 version', 'Firefox ESR']
@@ -50,7 +55,7 @@ configure :build do
   # If you're having trouble with Middleman hanging, commenting
   # out the following two lines has been known to help
   activate :minify_css
-  activate :minify_javascript
+  activate :minify_javascript, compressor: -> { require 'uglifier'; ::Uglifier.new(harmony: true) }
   # activate :gzip
 end
 

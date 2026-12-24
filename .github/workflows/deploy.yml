@@ -10,29 +10,16 @@ jobs:
       contents: write
 
     runs-on: ubuntu-latest
-    env:
-      ruby-version: 3.2
 
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v4
+    - name: Get Ruby version from mise.toml
+      run: echo "RUBY_VERSION=$(awk -F'"' '/^ruby *=/ {print $2}' mise.toml)" >> "$GITHUB_ENV"
     - name: Set up Ruby
       uses: ruby/setup-ruby@v1
       with:
-        ruby-version: ${{ env.ruby-version }}
-
-    - uses: actions/cache@v3
-      with:
-        path: vendor/bundle
-        key: gems-${{ runner.os }}-${{ env.ruby-version }}-${{ hashFiles('**/Gemfile.lock') }}
-        restore-keys: |
-          gems-${{ runner.os }}-${{ env.ruby-version }}-
-          gems-${{ runner.os }}-
-
-    - run: bundle config set deployment 'true'
-    - name: bundle install
-      run: |
-        bundle config path vendor/bundle
-        bundle install --jobs 4 --retry 3
+        ruby-version: ${{ env.RUBY_VERSION }}
+        bundler-cache: true
 
     - name: Build the site
       run: bundle exec middleman build
@@ -41,7 +28,7 @@ jobs:
       run: bundle exec rake test
 
     - name: Deploy
-      uses: peaceiris/actions-gh-pages@v3
+      uses: peaceiris/actions-gh-pages@v4
       with:
         github_token: ${{ secrets.GITHUB_TOKEN }}
         publish_dir: ./build

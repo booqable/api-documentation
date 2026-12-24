@@ -1,0 +1,24 @@
+name: Mutation tests
+
+# Puts each deliberate bug from test/mutations.yml in place and fails if the
+# test suite still passes with it, so tests that stop checking anything are
+# noticed.
+
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+
+jobs:
+  mutations:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+    - name: Set up Ruby
+      uses: ruby/setup-ruby@v1
+      with:
+        ruby-version: '3.2'
+        bundler-cache: true
+
+    - run: bundle exec rake mutations

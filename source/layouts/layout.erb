@@ -21,6 +21,7 @@ under the License.
       page_content += partial("includes/#{include}")
     end
   end
+  page_content = unique_header_ids(page_content)
 %>
 
 <!doctype html>

@@ -60,4 +60,5 @@ set :port, 4567
 
 helpers do
   require './lib/toc_data.rb'
+  require './lib/unique_header_ids.rb'
 end
